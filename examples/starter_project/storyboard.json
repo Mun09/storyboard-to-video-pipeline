@@ -1,0 +1,34 @@
+{
+  "segments": [
+    {
+      "id": "01_intro",
+      "kind": "narr",
+      "image": "scene_01.png",
+      "audio": "01_intro.wav",
+      "clips": ["i2v_01_s0.mp4"],
+      "prompt": "Slow cinematic camera push-in, calm industrial presentation lighting, stable text.",
+      "text": "Welcome to our step-by-step safety & operations guide."
+    },
+    {
+      "id": "02_speaker",
+      "kind": "line",
+      "image": "scene_02.png",
+      "audio": "02_speaker.wav",
+      "clip": "s2v_02_speaker.mp4",
+      "s2v_padded": true,
+      "closeup_crop": [200, 120, 630, 420],
+      "prompt": "Friendly presenter gesturing toward the board, natural blinking, stable cartoon eyes.",
+      "text": "Always check the checklist indicators before starting each shift."
+    },
+    {
+      "id": "03_closing",
+      "kind": "line",
+      "image": "scene_03.png",
+      "audio": "03_closing.wav",
+      "clip": "s2v_03_closing.mp4",
+      "s2v_padded": true,
+      "prompt": "Smiling host waving warmly toward the camera.",
+      "text": "Thank you for listening!"
+    }
+  ]
+}

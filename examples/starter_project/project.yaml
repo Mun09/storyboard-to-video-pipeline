@@ -1,0 +1,52 @@
+# Storyboard-to-Video Pipeline - Starter Project Configuration
+name: starter_project
+
+paths:
+  storyboard: storyboard.json
+  images: assets/images       # Your storyboard PNG/JPG files (16:9 or 3:2/4:3)
+  audio: assets/audio         # Voice-over & dialogue WAV files
+  clips: work/clips           # Generated Wan 2.2 I2V / S2V MP4 clips (optional; holds still image if absent)
+  masks: work/masks           # Optional static text-freeze masks (<segment_id>.png)
+  output: output
+
+video:
+  width: 960
+  height: 540
+  fps: 16
+  crf: 18                     # Use 14 for lossless-grade intermediate before Real-ESRGAN 1080p upscale
+  preset: veryfast
+  show_labels: false          # Set true during rough-cut review to show segment IDs at bottom-left
+  talk_delay_frames: 2.0      # Wan S2V mouth lags ~2 frames behind input audio -> delay audio by 2/16s
+  s2v_skip_frames: 16         # Trim the 1.0s silence pad (avoids Wan S2V first-latent decode blur)
+  narr_lead_sec: 0.3
+  narr_gap_sec: 0.6
+  narr_tail_sec: 0.5
+  max_slow_ratio: 1.25        # Smoothly slow short I2V clips up to 1.25x instead of freezing the last frame
+
+audio:
+  sample_rate: 48000
+  speech_target_db: -19.0     # Active speech RMS target across every speaker & narrator
+  bgm_path: assets/bgm/calm_ambient.mp3
+  bgm_bed_db: 12.0            # Music sits 12 dB below speech between lines
+  bgm_duck_db: 5.0            # Ducks 5 dB further while someone speaks (-17 dB under speech)
+  bgm_hold_sec: 0.4           # Hold ducking after speech stops so BGM never pumps between words
+  bgm_release_sec: 1.5        # Smoothly bring BGM back up during pauses
+
+repair:
+  enable_text_freeze: true
+  enable_track_freeze: true
+  enable_morph: true
+  enable_still_skip: true
+  enable_talk_tail_trim: true
+
+# Optional fade-through-black transition pauses before key scenes: [fade_out, black, fade_in] frames
+pauses_before:
+  03_closing: [10, 12, 10]    # 32 frames = 2.00s breathing room before the closing greeting
+
+comfyui:
+  url: http://127.0.0.1:8188
+  i2v_width: 832
+  i2v_height: 480
+  i2v_piece_frames: 81
+  s2v_width: 720
+  s2v_height: 480

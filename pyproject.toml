@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "storyboard-to-video-pipeline"
+version = "0.1.0"
+description = "End-to-end local AI storyboard-to-video workflow with lip-sync, text freeze, optical-flow repair, BGM ducking, and Real-ESRGAN HD upscaling."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+  { name = "Mun09" }
+]
+keywords = ["video", "ai-video", "comfyui", "wan2.2", "lip-sync", "realesrgan", "storyboard", "ffmpeg"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = [
+  "av>=12.0.0",
+  "numpy>=1.26.0",
+  "opencv-python>=4.9.0",
+  "Pillow>=10.0.0",
+  "PyYAML>=6.0.1",
+  "scipy>=1.11.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+  "torch>=2.2.0",
+  "spandrel>=0.3.4",
+]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+s2v = "s2v_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
